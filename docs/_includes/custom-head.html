@@ -1,0 +1,2 @@
+  <link rel="author" type="text/plain" href="{{ '/humans.txt' | relative_url }}" />
+  <script type="application/ld+json">{% capture person_jsonld %}{% include person.json %}{% endcapture %}{{ person_jsonld | replace: "</", "<\/" }}</script>

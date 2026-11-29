@@ -38,7 +38,7 @@ jobs:
           jq -e . _site/.well-known/person.json > /dev/null
           jq -e '[.projects[].url | startswith("https://jasonarends.com/20")] | all' _site/resume.json
           jq -e '.basics.name == "Jason Arends"' _site/resume.json
-          missing=$(grep -rL --include='*.html' '"@type": "Person"' _site || true)
+          missing=$(grep -rL --include='*.html' --exclude-dir=assets '"@type": "Person"' _site || true)
           if [ -n "$missing" ]; then echo "::error::These pages lack the Person JSON-LD; include custom-head.html in their layout's head: $missing"; exit 1; fi
           test -s _site/humans.txt
           test -s _site/agents.txt

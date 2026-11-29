@@ -1,0 +1,49 @@
+---
+layout: null
+permalink: /resume.json
+---
+{%- assign r = site.data.resume -%}
+{
+  "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
+  "basics": {
+    "name": {{ r.name | jsonify }},
+    "label": {{ r.label | jsonify }},
+    "email": {{ r.email | jsonify }},
+    "url": {{ r.url | jsonify }},
+    "summary": {{ r.summary | append: " Open to work: " | append: r.seeking | append: "." | jsonify }},
+    "location": {
+      "city": {{ r.location.city | jsonify }},
+      "region": {{ r.location.region_name | jsonify }},
+      "countryCode": {{ r.location.country_code | jsonify }}
+    },
+    "profiles": {{ r.profiles | jsonify }}
+  },
+  "work": [{% for w in r.work %}
+    {
+      "name": {{ r.employer.name | jsonify }},
+      "url": {{ r.employer.url | jsonify }},
+      "position": {{ w.position | jsonify }},
+      "startDate": {{ w.start | jsonify }},
+      "endDate": {{ w.end | jsonify }},{% if w.summary %}
+      "summary": {{ w.summary | jsonify }},{% endif %}
+      "highlights": {{ w.highlights | jsonify }}
+    }{% unless forloop.last %},{% endunless %}{% endfor %}
+  ],
+  "volunteer": [{% for v in r.volunteer %}
+    {"organization": {{ v.organization | jsonify }}, "position": {{ v.position | jsonify }}, "summary": {{ v.summary | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}
+  ],
+  "education": [{% for e in r.education %}
+    {"institution": {{ e.institution | jsonify }}, "area": {{ e.area | jsonify }}, "studyType": {{ e.study_type | jsonify }}, "endDate": {{ e.end | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}
+  ],
+  "certificates": [{% for c in r.certificates %}
+    {"name": {{ c.name | jsonify }}, "issuer": {{ c.issuer | jsonify }}, "date": {{ c.date | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}
+  ],
+  "skills": [{% for s in r.skills %}
+    {"name": {{ s.name | jsonify }}, "keywords": {{ s.keywords | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}
+  ],
+  "projects": [{% for p in r.projects %}{% assign post = site.posts | where_exp: "x", "x.path contains p.post" | first %}
+    {"name": {{ p.name | jsonify }}, "description": {{ p.description | jsonify }}, "url": {{ post.url | prepend: r.url | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}
+  ],
+  "interests": {{ r.interests | jsonify }},
+  "meta": {"canonical": {{ r.url | append: "/resume.json" | jsonify }}, "lastModified": {{ site.time | date: "%Y-%m-%d" | jsonify }}}
+}

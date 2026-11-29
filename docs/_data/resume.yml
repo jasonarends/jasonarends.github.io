@@ -1,0 +1,126 @@
+name: "Jason Arends"
+given_name: "Jason"
+family_name: "Arends"
+label: "Data scientist and builder"
+email: "jason.arends@gmail.com"
+url: "https://jasonarends.com"
+location:
+  city: "Kansas City"
+  region: "MO"
+  region_name: "Missouri"
+  country_code: "US"
+open_to_work: true
+seeking: "Data science, applied machine learning, and AI tooling roles"
+summary: >-
+  Data scientist and builder with 20+ years serving tax and accounting
+  professionals, spanning applied machine learning, customer experience
+  analytics, and the design of internal tools and AI systems. I turn
+  unstructured customer and operational data into forecasts, risk models, and
+  decision systems, and I ship what I build: several of my tools have run in
+  production at scale, containing tens of thousands of support contacts and
+  saving seven figures annually.
+profiles:
+  - network: "LinkedIn"
+    username: "jason-a-arends"
+    url: "https://www.linkedin.com/in/jason-a-arends/"
+  - network: "GitHub"
+    username: "jasonarends"
+    url: "https://github.com/jasonarends"
+
+employer:
+  name: "Intuit Inc."
+  url: "https://www.intuit.com"
+  start: "2004-10"
+  end: "2026-07-31"
+
+work:
+  - position: "Data Scientist II, ICS Data Science & Analytics"
+    start: "2025"
+    end: "2026-07-31"
+    highlights:
+      - "tNPS forecasting and goal-setting: built multi-model time-series forecasts of monthly tNPS and an uncertainty-aware goal distribution algorithm adopted for annual planning across the organization."
+      - "Custom MCP knowledgebase server: built a service that ingests Git repositories, summarizes documentation with LLMs, embeds and tags content, and exposes a searchable knowledgebase to AI tools for contextual retrieval."
+      - "Slack and experimentation platform bot: integrated Slack and internal experimentation APIs to announce, track, and update live experiments, giving leadership real-time visibility."
+  - position: "Sr. Supportability Specialist, Business Data & Analytics, PTG CX"
+    start: "2022"
+    end: "2025"
+    highlights:
+      - "LLM-driven churn prediction: designed a hybrid pipeline using LLM-based extraction (LangChain and Pydantic) to identify churn signals such as retirement, competitor migration, and firm mergers, feeding ML classifiers that produced churn probabilities and explanations for Sales leadership."
+      - "Automated VOC analysis: built a Databricks pipeline connecting the enterprise data lake to an LLM for one-click summarization of thousands of weekly customer survey comments, replacing a manual analyst process with an automated leadership scorecard."
+      - "Call timeline reconstruction: built an LLM segmentation system identifying the phases of customer interactions (authentication, troubleshooting, resolution) to isolate the impact of CX experiments on specific parts of the experience."
+  - position: "Technical Support to Sr. Supportability Specialist, Professional Tax Group"
+    start: "2004-10"
+    end: "2022"
+    summary: "Progressed from seasonal phone support into a self-taught engineering and tooling role, building production software and data reporting for Lacerte, ProSeries, and Intuit Practice Management."
+    highlights:
+      - "PCG Tool Hub: co-built and shipped a customer-facing diagnostic and repair utility with Git-based source control and an automated CI/CD release pipeline. Reached 44,000 installations, contained an estimated 41,800 support contacts, and saved $704K to $910K annually."
+      - "Karbon and Intuit Practice Management partnership: primary technical bridge between Intuit and Karbon engineering during the IPM integration. Traced a long-standing Lacerte to IPM sync failure to a logic error and supplied the fix."
+      - "Chat automation: redesigned Intercom bot flows and added company data sync, raising bot-resolved chats from 4.6% to 54.1%."
+      - "Splunk reporting: self-taught Splunk to build dashboards on e-file trends, error rates, tool adoption, and OS migration, used by CS, Product, and Marketing leadership to forecast support volume."
+      - "Internal tooling: wrote Python utilities for client log analysis, database repair, and data extraction; improved the EFIN submission flow, cutting rejections by nearly 50%."
+
+volunteer:
+  - organization: "Bike Walk Joplin"
+    position: "Co-founder and board member"
+    summary: "Safe-streets nonprofit in Joplin, Missouri."
+
+education:
+  - institution: "Missouri Southern State University"
+    area: "Data Analytics"
+    study_type: "MS"
+    end: "2025"
+  - institution: "University of Northern Iowa"
+    area: "Physics (minors: Mathematics, Astronomy)"
+    study_type: "BS"
+    end: "2001"
+
+certificates:
+  - name: "AI Learning Intensive Series"
+    issuer: "Intuit"
+    date: "2025"
+  - name: "Data Science Course"
+    issuer: "General Assembly"
+    date: "2023"
+  - name: "Professional Certificate in Customer Experience"
+    issuer: "The CX Academy"
+    date: "2023"
+  - name: "Intro to Machine Learning; Pandas"
+    issuer: "Kaggle"
+    date: "2022"
+
+skills:
+  - name: "Advanced"
+    keywords: ["Python", "LangChain", "LangGraph", "MCP", "Claude Code", "Cursor", "Databricks", "Jupyter", "Linux", "Docker"]
+  - name: "Proficient"
+    keywords: ["Embeddings and RAG design", "pandas", "Pydantic", "Git", "SQL", "Splunk", "Time-series forecasting", "Churn and risk modeling", "REST and Slack APIs"]
+  - name: "Functional"
+    keywords: ["scikit-learn", "CI/CD and GitOps workflows", "Evaluation and failure-mode testing", "Cross-functional partnership with engineering, product, and CX"]
+
+projects:
+  - name: "Clarence"
+    description: "Discord bot that runs a two-household home: Home Assistant, chores, dog outings, weather, and a morning brief."
+    post: "2026-10-09-meet-clarence"
+  - name: "Joplin community safety map"
+    description: "Crash, bike-infrastructure, and school walk-zone data from ArcGIS REST services in cross-filterable public dashboards for Bike Walk Joplin."
+    post: "2026-10-20-building-a-community-safety-map"
+  - name: "Virgil"
+    description: "Mail-triage agent that turns a homelab's system-alert mailbox into GitHub issues."
+    post: "2026-08-30-meet-virgil-the-sysadmin-bot-born-from-a-mailbox-nobody-read"
+  - name: "weather-mcp"
+    description: "MCP server for NWS alerts, SPC outlooks and mesoscale discussions, and NEXRAD radar."
+    post: "2026-09-15-the-weather-server-that-grew-a-resume-of-its-own"
+  - name: "mcp-portainer"
+    description: "MCP server that lets AI tools manage Docker environments and stacks through Portainer."
+    post: "2026-10-02-the-tool-i-helped-build-so-i-could-help-more"
+  - name: "Agent guardrails"
+    description: "Deterministic guards, review routing, and shared lint standards that keep AI coding agents honest across a dozen repos."
+    post: "2026-11-25-the-softest-layer"
+  - name: "Two-site homelab"
+    description: "Proxmox, Docker, OPNsense, and a WireGuard site-to-site tunnel joining two households."
+    post: "2026-10-08-two-houses-one-network-long-road-site-to-site-tunnel"
+
+interests:
+  - name: "Home automation"
+  - name: "Safe streets and cycling"
+  - name: "Sourdough"
+  - name: "Severe weather"

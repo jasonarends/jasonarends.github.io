@@ -1,0 +1,47 @@
+---
+layout: null
+permalink: /humans.txt
+---
+{%- assign r = site.data.resume -%}
+/* HUMAN */
+
+Name: {{ r.name }}
+Role: {{ r.label }}
+Location: {{ r.location.city }}, {{ r.location.region }}, {{ r.location.country_code }}
+Status: Open to work. {{ r.seeking }}.
+Email: {{ r.email }}
+{% for p in r.profiles %}{{ p.network }}: {{ p.url }}
+{% endfor %}
+/* ABOUT */
+
+{{ r.summary }}
+
+/* WORK */
+
+{{ r.employer.name }}, October 2004 to July 2026
+{% for w in r.work %}
+  {{ w.position }} ({{ w.start | slice: 0, 4 }} to {{ w.end | slice: 0, 4 }})
+{% for h in w.highlights %}  - {{ h }}
+{% endfor %}{% endfor %}
+/* EDUCATION */
+{% for e in r.education %}
+  {{ e.study_type }}, {{ e.area }}, {{ e.institution }}, {{ e.end }}{% endfor %}
+
+/* SKILLS */
+{% for s in r.skills %}
+  {{ s.name }}: {{ s.keywords | join: ", " }}{% endfor %}
+
+/* PROJECTS */
+{% for p in r.projects %}{% assign post = site.posts | where_exp: "x", "x.path contains p.post" | first %}
+  {{ p.name }}: {{ p.description }}
+  {{ post.url | prepend: r.url }}
+{% endfor %}
+/* VOLUNTEER */
+{% for v in r.volunteer %}
+  {{ v.position }}, {{ v.organization }}. {{ v.summary }}{% endfor %}
+
+/* SITE */
+
+Built with: Jekyll, Minima, and a lot of help from Claude
+Machine-readable: {{ r.url }}/resume.json, {{ r.url }}/.well-known/person.json
+For visiting agents: {{ r.url }}/agents.txt

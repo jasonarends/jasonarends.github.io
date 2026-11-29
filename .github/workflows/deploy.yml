@@ -3,6 +3,7 @@ name: Build and deploy jasonarends.com
 on:
   push:
     branches: [main]
+  pull_request:
   schedule:
     # Daily rebuild so future-dated posts go live on their scheduled date
     # even without a new commit (Jekyll's `future: false` default excludes
@@ -29,7 +30,28 @@ jobs:
       - name: Build site
         run: bundle exec jekyll build
 
+      - name: Check machine-readable files
+        run: |
+          jq -e . _site/.well-known/person.json > /dev/null
+          jq -e '[.projects[].url | startswith("https://jasonarends.com/20")] | all' _site/resume.json
+          jq -e '.basics.name == "Jason Arends"' _site/resume.json
+          grep -q '"@type": "Person"' _site/index.html
+          test -s _site/humans.txt
+          test -s _site/agents.txt
+          test -s _site/llms.txt
+          grep -q '^User-agent: \*$' _site/robots.txt
+
+      - name: Upload built site
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: docs/_site
+          include-hidden-files: true
+          retention-days: 7
+
       - name: Deploy over SSH
+        if: github.event_name != 'pull_request'
         env:
           DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
           DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
@@ -87,3 +109,18 @@ jobs:
             echo "::warning::Deploy attempt $attempt could not connect to the server, retrying in ${wait_seconds}s."
             sleep "$wait_seconds"
           done
+
+  guestbook-tests:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: guestbook
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.21.1"
+
+      - name: Run guestbook tests
+        run: node --test

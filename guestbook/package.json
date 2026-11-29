@@ -1,0 +1,13 @@
+{
+  "name": "jasonarends-guestbook",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "dev": "wrangler d1 migrations apply guestbook --local && wrangler dev",
+    "deploy": "wrangler d1 migrations apply guestbook --remote && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "4.165.0"
+  }
+}

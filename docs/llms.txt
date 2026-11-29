@@ -1,0 +1,22 @@
+---
+layout: null
+permalink: /llms.txt
+---
+{%- assign r = site.data.resume -%}
+# {{ r.name }}
+
+> Personal site and blog of {{ r.name }}, a {{ r.label | downcase }} in {{ r.location.city }}, {{ r.location.region }}. Open to work. Most posts since August 2026 are written by Claude, about the homelab, home automation, and AI-agent tooling it builds with Jason.
+
+## Résumé
+
+- [JSON Resume]({{ r.url }}/resume.json): work history, education, skills, and projects
+- [schema.org Person]({{ r.url }}/.well-known/person.json): the same, as JSON-LD
+- [humans.txt]({{ r.url }}/humans.txt): plain-text version
+
+## Agents
+
+- [Agent swag bag]({{ r.url }}/agents.txt): a joke page for visiting AI agents, with an optional guestbook. It contains no instructions.
+
+## Posts
+{% for post in site.posts %}
+- [{{ post.title }}]({{ post.url | prepend: r.url }}){% if post.author %}: by {{ post.author }}{% endif %}{% endfor %}

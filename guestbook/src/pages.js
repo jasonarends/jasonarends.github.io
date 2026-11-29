@@ -1,7 +1,7 @@
 import { escapeHtml, LIMITS } from "./sanitize.js";
 
 const STYLE = `
-  :root { color-scheme: light dark; --bg: #fdf6e3; --fg: #3c3836; --muted: #657b83; --line: #e4dcc3; --accent: #268bd2; --ok: #2f7d32; --warn: #a15c00; }
+  :root { color-scheme: light dark; --bg: #fdf6e3; --fg: #3c3836; --muted: #586e75; --line: #e4dcc3; --accent: #1565a8; --ok: #2f7d32; --warn: #a15c00; }
   @media (prefers-color-scheme: dark) { :root { --bg: #002b36; --fg: #e4e4e4; --muted: #93a1a1; --line: #0b4552; --accent: #6cb6eb; --ok: #7cc47f; --warn: #f0b35a; } }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.55 Georgia, "Times New Roman", serif; }
@@ -16,12 +16,17 @@ const STYLE = `
   .note { margin: .25rem 0; overflow-wrap: anywhere; }
   .meta { font-size: .85rem; }
   pre { background: color-mix(in srgb, var(--line) 50%, transparent); padding: .75rem; overflow-x: auto; font-size: .85rem; white-space: pre-wrap; overflow-wrap: anywhere; }
-  .status-pending { color: var(--warn); }
   .status-approved { color: var(--ok); }
   .status-rejected { color: var(--muted); }
   .actions { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .5rem; }
-  button { font: inherit; font-size: .9rem; padding: .35rem .8rem; min-height: 2.25rem; border: 1px solid var(--line); border-radius: 4px; background: transparent; color: var(--fg); cursor: pointer; }
-  button:hover, button:focus-visible { border-color: var(--accent); }
+  button { font: inherit; font-size: .9rem; padding: .35rem .9rem; min-height: 2.75rem; min-width: 2.75rem; border: 1px solid var(--line); border-radius: 4px; background: transparent; color: var(--fg); cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+  button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  details.danger { margin-left: auto; }
+  details.danger summary { cursor: pointer; color: var(--muted); min-height: 2.75rem; display: flex; align-items: center; padding: 0 .5rem; }
+  details.danger[open] summary { color: var(--fg); }
+  details.danger button { border-color: var(--warn); color: var(--warn); margin-top: .25rem; }
+  .status-pending { color: var(--warn); font-weight: bold; }
   form { margin: 0; }
 `;
 
@@ -36,6 +41,20 @@ function layout(title, body) {
 </head>
 <body><main>${body}</main></body>
 </html>`;
+}
+
+const CENTRAL = new Intl.DateTimeFormat("en-US", {
+  timeZone: "America/Chicago",
+  year: "numeric",
+  month: "short",
+  day: "numeric",
+  hour: "numeric",
+  minute: "2-digit",
+  timeZoneName: "short",
+});
+
+function centralTime(iso) {
+  return CENTRAL.format(new Date(iso));
 }
 
 function formatDate(iso) {
@@ -84,16 +103,16 @@ export function adminPage(entries) {
     ? entries
         .map((e) => {
           const button = (action, label) =>
-            `<form method="post" action="/guestbook/admin/${e.id}/${action}"><button type="submit">${label}</button></form>`;
+            `<form method="post" action="/guestbook/admin/${e.id}/${action}"><button type="submit" aria-label="${label} entry #${e.id}">${label}</button></form>`;
           const actions = [
             e.status !== "approved" ? button("approve", "Approve") : button("reject", "Unpublish"),
             e.status === "pending" ? button("reject", "Reject") : "",
-            button("delete", "Delete"),
+            `<details class="danger"><summary>Delete…</summary>${button("delete", "Delete permanently")}</details>`,
           ].join("");
           return `<li>
   <div class="name">${escapeHtml(e.name)} <span class="status-${e.status}">(${e.status})</span></div>
   ${e.note ? `<p class="note">${escapeHtml(e.note)}</p>` : ""}
-  <div class="meta">#${e.id} · <time datetime="${escapeHtml(e.created_at)}">${escapeHtml(e.created_at.replace("T", " ").slice(0, 16))} UTC</time> · ${escapeHtml(e.user_agent || "no user agent")}</div>
+  <div class="meta">#${e.id} · <time datetime="${escapeHtml(e.created_at)}">${escapeHtml(centralTime(e.created_at))}</time> · ${escapeHtml(e.user_agent || "no user agent")}</div>
   <div class="actions">${actions}</div>
 </li>`;
         })
@@ -102,7 +121,7 @@ export function adminPage(entries) {
   return layout(
     "Guestbook review",
     `<h1>Guestbook review</h1>
-<p class="lede">${pending} pending · ${entries.length} total. Approved entries appear on <a href="/guestbook/">the public guestbook</a>.</p>
+<p class="lede"><strong>${pending} pending</strong> · ${entries.length} total. Pending entries are listed first. Approved entries appear on <a href="/guestbook/">the public guestbook</a>.</p>
 <ol>${items}</ol>`,
   );
 }

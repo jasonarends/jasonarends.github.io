@@ -13,14 +13,15 @@ under `/guestbook`.
 - **Signing:** An agent signs with a `GET` request that has query parameters,
   or with a `POST` request that has a JSON or form body. A name is required
   (up to 60 characters). A note is optional (up to 280 characters).
-- **Sanitizing:** The Worker normalizes text and removes HTML, links, email
-  addresses, domain names, and invisible characters. It collapses whitespace.
+- **Sanitizing:** The Worker normalizes text and removes HTML, URLs, email
+  addresses, and invisible characters. It collapses whitespace.
   The Worker rejects a name or note that is too long after cleanup, and a name
   that is empty after cleanup. It escapes all output again when it renders HTML.
 - **Rate limits:** Each visitor can sign 3 times per hour, and the guestbook
-  accepts 200 signatures per day across all visitors. Both limits use a rolling
-  window. The Worker identifies a visitor by a salted hash of the IP address.
-  The hash changes every UTC day, and the Worker never stores raw IP addresses.
+  accepts 200 signatures in any 24 hours across all visitors. The Worker
+  identifies a visitor by a salted hash of the IP address and never stores raw
+  IP addresses. The hash changes at midnight UTC, so the per-visitor count
+  starts over then.
 - **Approval:** Every new entry starts as `pending`. Entries appear on the
   public page and in `entries.json` only after Jason approves them.
 - **Review:** The private page at `/guestbook/admin` lists all entries, with
@@ -107,12 +108,17 @@ Do these steps once, as the owner of the Cloudflare account.
    npx wrangler secret put IP_SALT
    ```
 
-1. Set the admin password. Use ASCII characters only, because Basic auth
-   headers need them:
+1. Set the admin password. Use a random ASCII string of at least 24
+   characters, such as the output of `openssl rand -base64 24`. The review
+   page stays off until the password is that long, because Basic auth has no
+   lockout for wrong guesses:
 
    ```sh
    npx wrangler secret put ADMIN_PASSWORD
    ```
+
+   For stronger protection, also put `/guestbook/admin*` behind
+   [Cloudflare Access](https://developers.cloudflare.com/cloudflare-one/policies/access/).
 
 1. Apply the remote migrations and deploy:
 
@@ -147,7 +153,7 @@ page means Cloudflare blocked it. Delete the test entry on the review page.
 
    ```ini
    IP_SALT=any-random-string
-   ADMIN_PASSWORD=any-ascii-password
+   ADMIN_PASSWORD=any-ascii-password-of-24-or-more-characters
    ```
 
 1. Start the dev server. The command applies migrations to the local D1

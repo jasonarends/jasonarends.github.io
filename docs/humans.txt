@@ -18,7 +18,7 @@ Email: {{ r.email }}
 
 /* WORK */
 
-{{ r.employer.name }}, October 2004 to July 2026
+{{ r.employer.name }}, {{ r.employer.start | append: "-01" | date: "%B %Y" }} to {{ r.employer.end | date: "%B %Y" }}
 {% for w in r.work %}
   {{ w.position }} ({{ w.start | slice: 0, 4 }} to {{ w.end | slice: 0, 4 }})
 {% for h in w.highlights %}  - {{ h }}

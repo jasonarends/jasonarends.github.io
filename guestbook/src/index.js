@@ -3,7 +3,8 @@ import { addEntry, allEntries, approvedEntries, deleteEntry, setStatus, visitorH
 import { adminPage, publicPage } from "./pages.js";
 
 const ADMIN_USER = "jason";
-const ADMIN_ACTIONS = Object.freeze({ approve: "approved", reject: "rejected", delete: null });
+const MIN_ADMIN_PASSWORD_LENGTH = 24;
+const REVIEW_STATUSES = { approve: "approved", reject: "rejected" };
 const HTML_CSP = "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'";
 const PRIVATE_HEADERS = { "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" };
 
@@ -54,7 +55,7 @@ async function readSignature(request, url) {
   if (request.method !== "POST") return fromQuery;
   const contentType = request.headers.get("Content-Type") || "";
   const body = await request.text();
-  if (body.length > LIMITS.raw * 3) return { tooLarge: true };
+  if (body.length > LIMITS.body) return { tooLarge: true };
   if (contentType.includes("application/json")) {
     try {
       const parsed = JSON.parse(body);
@@ -96,7 +97,7 @@ async function sign(request, url, env) {
     return reply(
       request,
       429,
-      `You've signed ${RATE_LIMITS.perVisitorPerHour} times this hour. That's plenty. Thanks!`,
+      `That's ${RATE_LIMITS.perVisitorPerHour} signatures from this connection this hour, which is plenty. Try again later.`,
       {},
       { "Retry-After": "3600" },
     );
@@ -128,7 +129,13 @@ function isSameOrigin(request, url) {
 }
 
 async function admin(request, url, env) {
-  if (!env.ADMIN_PASSWORD) return text("Admin isn't configured.\n", 503, PRIVATE_HEADERS);
+  if (!env.ADMIN_PASSWORD || env.ADMIN_PASSWORD.length < MIN_ADMIN_PASSWORD_LENGTH) {
+    return text(
+      `Admin is off. Set ADMIN_PASSWORD to a random ASCII string of at least ${MIN_ADMIN_PASSWORD_LENGTH} characters, such as the output of openssl rand -base64 24.\n`,
+      503,
+      PRIVATE_HEADERS,
+    );
+  }
   if (!(await isAdmin(request, env))) {
     return text("Sign in to review the guestbook.\n", 401, {
       ...PRIVATE_HEADERS,
@@ -145,8 +152,9 @@ async function admin(request, url, env) {
   if (!isSameOrigin(request, url)) return text("Cross-origin request refused.\n", 403, PRIVATE_HEADERS);
 
   const id = Number(match[1]);
-  const status = ADMIN_ACTIONS[match[2]];
-  const found = status ? await setStatus(env.DB, id, status) : await deleteEntry(env.DB, id);
+  const action = match[2];
+  const found =
+    action === "delete" ? await deleteEntry(env.DB, id) : await setStatus(env.DB, id, REVIEW_STATUSES[action]);
   if (!found) return text(`No entry #${id}.\n`, 404, PRIVATE_HEADERS);
   return new Response(null, { status: 303, headers: { ...PRIVATE_HEADERS, Location: "/guestbook/admin" } });
 }

@@ -1,12 +1,11 @@
-export const LIMITS = Object.freeze({ name: 60, note: 280, raw: 2000, userAgent: 200 });
+export const LIMITS = Object.freeze({ name: 60, note: 280, raw: 2000, body: 6000, userAgent: 200 });
 
-const INVISIBLE = /[\u0000-\u001F\u007F-\u009F­؜᠎​-‏‪-‮⁠-⁯﻿]/g;
-const HTML_TAG = /<\/?[a-z!?][^>]*>?/gi;
+const INVISIBLE = /(?![\u{200D}\u{FE0F}])[\p{Cc}\p{Cf}\p{Co}\p{Cn}\p{Cs}\p{Zl}\p{Zp}\u{FE00}-\u{FE0E}\u{E0100}-\u{E01EF}\u{115F}\u{1160}\u{3164}\u{FFA0}\u{2800}]/gu;
+const HTML_TAG = /<\/?[a-z!?][^<>]*>/gi;
 const ANGLE_BRACKETS = /[<>]/g;
 const EMAIL = /[\w.+-]+@[\w-]+(?:\.[\w-]+)+/gi;
 const SCHEME_URL = /\b[a-z][a-z0-9+.-]*:\/\/\S*/gi;
 const WWW_URL = /\bwww\.\S*/gi;
-const BARE_DOMAIN = /\b(?:[a-z0-9-]+\.)+[a-z]{2,24}\b(?:[/?#]\S*)?/gi;
 const WHITESPACE = /\s+/g;
 
 /**
@@ -17,7 +16,7 @@ export function codePointLength(text) {
 }
 
 /**
- * Removes HTML, links, email addresses, and invisible characters, and collapses whitespace to single spaces.
+ * Removes HTML, URLs, email addresses, and invisible characters, and collapses whitespace to single spaces.
  */
 export function stripToPlainText(text) {
   return text
@@ -28,7 +27,6 @@ export function stripToPlainText(text) {
     .replace(EMAIL, " ")
     .replace(SCHEME_URL, " ")
     .replace(WWW_URL, " ")
-    .replace(BARE_DOMAIN, " ")
     .replace(WHITESPACE, " ")
     .trim();
 }

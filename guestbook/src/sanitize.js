@@ -1,6 +1,7 @@
 export const LIMITS = Object.freeze({ name: 60, note: 280, raw: 2000, body: 6000, userAgent: 200 });
 
 const INVISIBLE = /(?![\u{200D}\u{FE0F}])[\p{Cc}\p{Cf}\p{Co}\p{Cn}\p{Cs}\p{Zl}\p{Zp}\u{FE00}-\u{FE0E}\u{E0100}-\u{E01EF}\u{115F}\u{1160}\u{3164}\u{FFA0}\u{2800}]/gu;
+const STRAY_EMOJI_JOINERS = /(?<![\p{Extended_Pictographic}\p{Emoji_Modifier}]\u{FE0F}?)\u{200D}|\u{200D}(?!\p{Extended_Pictographic})|(?<![\p{Extended_Pictographic}\p{Emoji_Modifier}#*0-9])\u{FE0F}/gu;
 const HTML_TAG = /<\/?[a-z!?][^<>]*>/gi;
 const ANGLE_BRACKETS = /[<>]/g;
 const EMAIL = /[\w.+-]+@[\w-]+(?:\.[\w-]+)+/gi;
@@ -21,6 +22,7 @@ export function codePointLength(text) {
 export function stripToPlainText(text) {
   return text
     .normalize("NFKC")
+    .replace(STRAY_EMOJI_JOINERS, "")
     .replace(INVISIBLE, " ")
     .replace(HTML_TAG, " ")
     .replace(ANGLE_BRACKETS, " ")

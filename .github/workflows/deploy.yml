@@ -45,13 +45,16 @@ jobs:
           test -s _site/llms.txt
           grep -q '^User-agent: \*$' _site/robots.txt
 
+      - name: Pack built site
+        if: github.event_name == 'pull_request'
+        run: tar -czf site.tgz -C _site .
+
       - name: Upload built site
         if: github.event_name == 'pull_request'
         uses: actions/upload-artifact@v4
         with:
           name: site
-          path: docs/_site
-          include-hidden-files: true
+          path: docs/site.tgz
           retention-days: 7
 
       - name: Deploy over SSH

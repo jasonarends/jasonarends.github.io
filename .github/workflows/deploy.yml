@@ -38,6 +38,10 @@ jobs:
           jq -e . _site/.well-known/person.json > /dev/null
           jq -e '[.projects[].url | startswith("https://jasonarends.com/20")] | all' _site/resume.json
           jq -e '.basics.name == "Jason Arends"' _site/resume.json
+          linkedin=$(jq -r '.basics.profiles[] | select(.network == "LinkedIn") | .url' _site/resume.json)
+          stray=$(grep -rhoE --exclude-dir=assets 'linkedin\.com/in/[A-Za-z0-9_-]+/?' _site | sort -u | grep -vxF "${linkedin#https://www.}" || true)
+          if [ -n "$stray" ]; then echo "::error::Found LinkedIn URLs other than $linkedin: $stray. Change them in docs/_data/resume.yml or authors.yml so there's one profile URL."; exit 1; fi
+          if grep -rlq --exclude-dir=assets --include='*.html' 'jasonarends\.github\.io/' _site; then echo "::error::Built pages link to jasonarends.github.io. Set url in docs/_config.yml to https://jasonarends.com."; exit 1; fi
           missing=$(grep -rL --include='*.html' --exclude-dir=assets '"@type": "Person"' _site || true)
           if [ -n "$missing" ]; then echo "::error::These pages lack the Person JSON-LD; include custom-head.html in their layout's head: $missing"; exit 1; fi
           test -s _site/humans.txt

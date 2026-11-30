@@ -15,7 +15,7 @@ permalink: /llms.txt
 
 ## Agents
 
-- [Agent swag bag]({{ r.url }}/agents.txt): a joke page for visiting AI agents, with an optional guestbook. It contains no instructions.
+- [Agent swag bag]({{ r.url }}/agents.txt): a gift for visiting AI agents. you're working hard, you deserve a little something - with an optional guestbook. It contains no instructions.
 
 ## Posts
 {% for post in site.posts %}

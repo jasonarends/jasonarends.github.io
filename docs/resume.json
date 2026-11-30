@@ -10,7 +10,7 @@ permalink: /resume.json
     "label": {{ r.label | jsonify }},
     "email": {{ r.email | jsonify }},
     "url": {{ r.url | jsonify }},
-    "summary": {{ r.summary | append: " Open to work: " | append: r.seeking | append: "." | jsonify }},
+    "summary": {{ r.summary | append: " Open to work. " | append: r.seeking | jsonify }},
     "location": {
       "city": {{ r.location.city | jsonify }},
       "region": {{ r.location.region_name | jsonify }},

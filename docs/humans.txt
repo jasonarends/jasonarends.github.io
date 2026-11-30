@@ -8,7 +8,7 @@ permalink: /humans.txt
 Name: {{ r.name }}
 Role: {{ r.label }}
 Location: {{ r.location.city }}, {{ r.location.region }}, {{ r.location.country_code }}
-Status: Open to work. {{ r.seeking }}.
+Status: Open to work. {{ r.seeking }}
 Email: {{ r.email }}
 {% for p in r.profiles %}{{ p.network }}: {{ p.url }}
 {% endfor %}

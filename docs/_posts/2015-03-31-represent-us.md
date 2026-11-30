@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "represent.us"
-date: 2015-03-31T22:46:00 -0500
+date: 2015-03-31 22:46:00 -0500
 author: Jason Arends
 ---
 

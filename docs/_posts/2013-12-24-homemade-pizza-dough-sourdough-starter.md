@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Homemade Pizza Dough (Sourdough Starter)"
-date: 2013-12-24T09:48:40 -0500
+date: 2013-12-24 09:48:40 -0500
 author: Jason Arends
 ---
 

@@ -42,6 +42,13 @@ plugins:
 include:
   - .well-known
 
+# Standard.site (AT Protocol) publication record for this blog. Served as
+# plain text at /.well-known/site.standard.publication and linked from the
+# <head> of every post that has an atUri. Must equal publicationUri in
+# ../sequoia.json. TODO(jason): fill in after creating the publication record.
+standard_site:
+  publication: ""
+
 # Exclude from processing.
 # The following items will not be processed, by default.
 # Any item listed under the `exclude:` key here will be automatically added to

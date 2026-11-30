@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Pizza Version of White Bread #1 with Sourdough Starter"
-date: 2014-01-05T14:44:36 -0500
+date: 2014-01-05 14:44:36 -0500
 author: Jason Arends
 ---
 

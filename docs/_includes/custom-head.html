@@ -1,2 +1,8 @@
   <link rel="author" type="text/plain" href="{{ '/humans.txt' | relative_url }}" />
   <script type="application/ld+json">{% capture person_jsonld %}{% include person.json %}{% endcapture %}{{ person_jsonld | replace: "</", "<\/" }}</script>
+  {%- if page.atUri %}
+  <link rel="site.standard.document" href="{{ page.atUri }}">
+  {%- if site.standard_site.publication and site.standard_site.publication != "" %}
+  <link rel="site.standard.publication" href="{{ site.standard_site.publication }}">
+  {%- endif %}
+  {%- endif %}

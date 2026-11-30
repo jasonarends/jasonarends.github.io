@@ -1,0 +1,17 @@
+{
+  "$schema": "https://tangled.org/stevedylan.dev/sequoia/raw/main/sequoia.schema.json",
+  "siteUrl": "https://jasonarends.com",
+  "contentDir": "docs/_posts",
+  "publicDir": "docs",
+  "outputDir": "docs/_site",
+  "stripDatePrefix": true,
+  "pathTemplate": "/{url_category_path}{yearUTC}/{monthUTC}/{dayUTC}/{slug}.html",
+  "publicationUri": "at://did:plc:e6hubrd5ep6vyeqeizrabvxs/site.standard.publication/REPLACE_WITH_RKEY",
+  "pdsUrl": "https://arends.social",
+  "identity": "jason.arends.social",
+  "publishContent": true,
+  "bluesky": {
+    "enabled": true,
+    "maxAgeDays": 3
+  }
+}

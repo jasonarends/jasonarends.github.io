@@ -14,6 +14,13 @@ on:
 permissions:
   contents: read
 
+# Run deploys one at a time, in order, so a deploy dispatched by
+# standard-site.yml (with fresh atUri link tags) can't be overwritten by an
+# older deploy that finishes after it.
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   build-and-deploy:
     # Pinned: ubuntu-latest moved to 26.04, which has no Ruby 3.1 build (#6).
@@ -48,6 +55,11 @@ jobs:
           test -s _site/agents.txt
           test -s _site/llms.txt
           grep -q '^User-agent: \*$' _site/robots.txt
+          pub=$(jq -r .publicationUri ../sequoia.json)
+          case "$pub" in
+            *REPLACE*) echo "::warning::Standard.site publication not set up yet (sequoia.json publicationUri is a placeholder)." ;;
+            *) if [ "$(cat _site/.well-known/site.standard.publication)" != "$pub" ]; then echo "::error::_site/.well-known/site.standard.publication doesn't match publicationUri in sequoia.json. Set standard_site.publication in docs/_config.yml."; exit 1; fi ;;
+          esac
 
       - name: Pack built site
         if: github.event_name == 'pull_request'

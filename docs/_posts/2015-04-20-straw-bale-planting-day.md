@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "straw bale planting day"
-date: 2015-04-20T10:00:11 -0500
+date: 2015-04-20 10:00:11 -0500
 author: Jason Arends
 ---
 

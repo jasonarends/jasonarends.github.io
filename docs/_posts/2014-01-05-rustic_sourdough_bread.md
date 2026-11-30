@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Rustic Sourdough Bread"
-date: 2014-01-05T11:14:01 -0500
+date: 2014-01-05 11:14:01 -0500
 author: Jason Arends
 ---
 

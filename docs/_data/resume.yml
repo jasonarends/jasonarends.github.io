@@ -31,12 +31,12 @@ employer:
   name: "Intuit Inc."
   url: "https://www.intuit.com"
   start: "2004-10"
-  end: "2026-07-31"
+  end: "2026-07"
 
 work:
   - position: "Data Scientist II, ICS Data Science & Analytics"
     start: "2025"
-    end: "2026-07-31"
+    end: "2026-07"
     highlights:
       - "tNPS forecasting and goal-setting: built multi-model time-series forecasts of monthly tNPS and an uncertainty-aware goal distribution algorithm adopted for annual planning across the organization."
       - "Custom MCP knowledgebase server: built a service that ingests Git repositories, summarizes documentation with LLMs, embeds and tags content, and exposes a searchable knowledgebase to AI tools for contextual retrieval."

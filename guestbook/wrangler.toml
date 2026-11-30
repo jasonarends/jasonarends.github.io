@@ -12,4 +12,5 @@ SITE_ORIGIN = "https://jasonarends.com"
 [[d1_databases]]
 binding = "DB"
 database_name = "guestbook"
+database_id = "7a975815-3747-47d9-931e-a571d2554c74"
 migrations_dir = "migrations"

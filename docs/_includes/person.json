@@ -1,0 +1,37 @@
+{%- assign r = site.data.resume -%}
+{%- capture same_as -%}[{% for p in r.profiles %}{{ p.url | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}]{%- endcapture -%}
+{%- capture skills -%}[{% for s in r.skills %}{% for k in s.keywords %}{{ k | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}{% unless forloop.last %},{% endunless %}{% endfor %}]{%- endcapture -%}
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": {{ r.url | append: "/#person" | jsonify }},
+  "name": {{ r.name | jsonify }},
+  "givenName": {{ r.given_name | jsonify }},
+  "familyName": {{ r.family_name | jsonify }},
+  "jobTitle": {{ r.label | jsonify }},
+  "description": {{ r.summary | jsonify }},
+  "email": {{ r.email | prepend: "mailto:" | jsonify }},
+  "url": {{ r.url | jsonify }},
+  "sameAs": {{ same_as }},
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": {{ r.location.city | jsonify }},
+    "addressRegion": {{ r.location.region | jsonify }},
+    "addressCountry": {{ r.location.country_code | jsonify }}
+  },
+  "seeks": {
+    "@type": "Demand",
+    "description": {{ r.seeking | jsonify }}
+  },
+  "alumniOf": [{% for e in r.education %}
+    {"@type": "CollegeOrUniversity", "name": {{ e.institution | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}
+  ],
+  "hasCredential": [{% for e in r.education %}
+    {"@type": "EducationalOccupationalCredential", "credentialCategory": "degree", "name": {{ e.study_type | append: ", " | append: e.area | jsonify }}, "dateCreated": {{ e.end | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}
+  ],
+  "affiliation": [{% for v in r.volunteer %}
+    {"@type": "Organization", "name": {{ v.organization | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}
+  ],
+  "knowsAbout": {{ skills }},
+  "subjectOf": {"@type": "DigitalDocument", "name": "Résumé (JSON Resume)", "url": {{ r.url | append: "/resume.json" | jsonify }}, "encodingFormat": "application/json"}
+}

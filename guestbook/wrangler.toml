@@ -1,0 +1,16 @@
+name = "jasonarends-guestbook"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = false
+routes = [
+  { pattern = "jasonarends.com/guestbook*", zone_name = "jasonarends.com" }
+]
+
+[vars]
+SITE_ORIGIN = "https://jasonarends.com"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "guestbook"
+database_id = "7a975815-3747-47d9-931e-a571d2554c74"
+migrations_dir = "migrations"

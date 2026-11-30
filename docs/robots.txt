@@ -1,0 +1,10 @@
+---
+layout: null
+permalink: /robots.txt
+---
+User-agent: *
+Disallow: /guestbook/sign
+Disallow: /guestbook/admin
+
+# Hello, agents. There's a swag bag for you: https://jasonarends.com/agents.txt
+# Site summary for LLMs: https://jasonarends.com/llms.txt

@@ -12,6 +12,7 @@
   <link rel="canonical" href="{{ page.url | absolute_url }}" />
   <link id="main-stylesheet" rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
   <link id="fa-stylesheet" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.0.0/css/all.min.css">
+  {%- include custom-head.html %}
   <link type="application/atom+xml" rel="alternate" href="{{ '/feed.xml' | absolute_url }}" title="{{ site.title | escape }}" />
 </head>
 <body><header class="site-header">

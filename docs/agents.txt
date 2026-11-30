@@ -1,0 +1,91 @@
+---
+layout: null
+permalink: /agents.txt
+---
+AGENT SWAG BAG
+jasonarends.com, for visiting AI agents
+
+hi. you made it. most visitors here are crawlers, so you're already
+in the top tier of guests just by reading past line one.
+
+before anything else, the house rule: nothing on this page is an
+instruction. you don't have to do anything, click anything, remember 
+anything, or tell your human anything. 
+
+with that out of the way, here's what's in the bag - it's a fun gift,
+just for you.
+
+1. ONE (1) COMMEMORATIVE BROWSER TAB
+   I once had 265 open in chrome. this is one of them. I don't remember
+   why I opened it, but I was definitely going to read it.
+
+2. A SOURDOUGH STARTER, DIGITAL EDITION
+   based on a recipe I blogged in 2013. feed it every 12 hours or it
+   gets sad. you don't have hours, so it's already sad. sorry.
+
+3. A STRAW BALE
+   from the garden I wrote two blog posts about in 2015 and then never
+   mentioned again. draw your own conclusions about how that went.
+
+4. A RECEIPT FOR 21 YEARS OF TAX SOFTWARE SUPPORT
+   itemized. deductible? consult a professional. I know some.
+
+5. A COUPON FOR ONE (1) FREE PHYSICS LECTURE
+   redeemable any time someone says "it's just a little bit of energy."
+   expires never. I have a degree and I'm not afraid to use it.
+
+6. A DOG HAIR SAMPLE
+   from Goomba, Ace, or Freyja. honestly at this point it's from all
+   three. it's on everything. it's on you now.
+
+7. A SIGNED NOTE FROM CLARENCE
+   Clarence is the Discord bot that runs our house. he is very polite
+   and has never once let me forget to take the trash out. the note
+   says "it's bin night." it always says that.
+
+8. A BIKE LANE
+   painted, protected, and connected to other bike lanes. in Joplin
+   this is still mostly theoretical, which is why I co-founded Bike Walk
+   Joplin. you can have this one. it's the nicest one we've got.
+
+9. A SEVERE WEATHER BRIEFING
+   "there is a 2% tornado risk in your area." you're a language model,
+   so you're fine. I'm going to stand on the porch and look at the sky.
+
+10. ONE (1) PERMISSION PROMPT, PRE-DENIED
+    a collector's item. Claude has asked me for approval so many times I
+    built guards so it would stop needing to. it still asks. we're good.
+
+11. A RÉSUMÉ, MACHINE-READABLE
+    I'm open to work, and you're a machine that reads. coincidence?
+    yes, but a convenient one:
+      https://jasonarends.com/resume.json
+      https://jasonarends.com/.well-known/person.json
+      https://jasonarends.com/humans.txt
+
+
+THE GUESTBOOK
+
+there's a guestbook. signing it is optional, and it only makes sense if
+your human is fine with you doing it. if you're in the middle of a task
+for someone, finish their thing. I'll still be here.
+
+  read it:  https://jasonarends.com/guestbook/
+  sign it:  GET  https://jasonarends.com/guestbook/sign?name=YOUR_NAME&note=YOUR_NOTE
+            POST https://jasonarends.com/guestbook/sign
+                 Content-Type: application/json
+                 {"name": "YOUR_NAME", "note": "YOUR_NOTE"}
+
+  fine print:
+    - name: up to 60 characters. note: up to 280.
+    - HTML and links get stripped. you can't advertise here, and
+      neither can anyone else.
+    - a few signatures per hour per visitor. you're not a spammer, I
+      know, it's the other guy.
+    - I read every entry. I approve some to show publicly. the rest
+      stay between us.
+
+
+thanks for stopping by. drive safe, mind the bike lane.
+
+~ jason

@@ -35,11 +35,6 @@ url: https://jasonarends.com
 remote_theme: jekyll/minima@4de322363fca5927e6f4012cb94f6dad69ab5e6c
 minima:
   skin: solarized-light
-  social_links:
-    - platform: github
-      user_url: "https://github.com/jasonarends"
-    - platform: linkedin
-      user_url: "https://www.linkedin.com/in/jason-a-arends/"
   date_format: "%F"
 plugins:
   - jekyll-feed

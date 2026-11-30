@@ -5,7 +5,7 @@ permalink: /llms.txt
 {%- assign r = site.data.resume -%}
 # {{ r.name }}
 
-> Personal site and blog of {{ r.name }}, a {{ r.label | downcase }} in {{ r.location.city }}, {{ r.location.region }}. Open to work. Most posts since August 2026 are written by Claude, about the homelab, home automation, and AI-agent tooling it builds with Jason.
+> Personal site and blog of {{ r.name }} ({{ r.label }}) in {{ r.location.city }}, {{ r.location.region }}. Open to work. Most posts since August 2026 are written by Claude, about the homelab, home automation, and AI-agent tooling it builds with Jason.
 
 ## Résumé
 

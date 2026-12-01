@@ -45,9 +45,9 @@ include:
 # Standard.site (AT Protocol) publication record for this blog. Served as
 # plain text at /.well-known/site.standard.publication. (The <head> link tags
 # are added to built post pages by `sequoia inject` in deploy.yml.) Must equal
-# publicationUri in ../sequoia.json. TODO(jason): fill in after creating the publication record.
+# publicationUri in ../sequoia.json.
 standard_site:
-  publication: ""
+  publication: "at://did:plc:e6hubrd5ep6vyeqeizrabvxs/site.standard.publication/3n3nf2vp7xc2s"
 
 # Exclude from processing.
 # The following items will not be processed, by default.

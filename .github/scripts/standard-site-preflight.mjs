@@ -9,7 +9,7 @@
  *
  *  1. sequoia.json `publicationUri` is still the placeholder, or differs from
  *     `standard_site.publication` in docs/_config.yml (which feeds
- *     /.well-known/site.standard.publication and the <head> link tags).
+ *     /.well-known/site.standard.publication).
  *  2. A post uses the `.markdown` extension. Sequoia only scans *.md, *.mdx
  *     and *.qmd, so such a post would silently never be published.
  *  3. A post's `date` can't be parsed by JavaScript's Date (Sequoia builds the
@@ -19,7 +19,9 @@
  *     text is "<title>\n\n<description>", and the account is shared by
  *     Claude-voiced and Jason-voiced posts, so Jason's own posts carry the
  *     prefix. Claude-authored posts without a description only get a warning
- *     (the announcement is then just the title).
+ *     (the announcement is then just the title). Whether a post has already
+ *     been announced comes from .sequoia-state.json, which the workflow
+ *     rebuilds from the PDS first (sequoia sync + standard-site-restore-bsky-refs.mjs).
  *
  * It also lists future-dated posts (Jekyll's `future: false` keeps them off
  * the site until their date) in the file given by --future-list, so the

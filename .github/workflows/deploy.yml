@@ -15,8 +15,8 @@ permissions:
   contents: read
 
 # Run deploys one at a time, in order, so a deploy dispatched by
-# standard-site.yml (with fresh atUri link tags) can't be overwritten by an
-# older deploy that finishes after it.
+# standard-site.yml (whose link tags include the newly published posts) can't
+# be overwritten by an older deploy that finishes after it.
 concurrency:
   group: deploy-${{ github.ref }}
   cancel-in-progress: false
@@ -39,6 +39,43 @@ jobs:
 
       - name: Build site
         run: bundle exec jekyll build
+
+      - uses: actions/setup-node@v4
+        id: node
+        continue-on-error: true
+        with:
+          node-version: "22.21.1"
+
+      - name: Add Standard.site link tags
+        # Rebuilds .sequoia-state.json from the site.standard.document records
+        # on arends.social (matched to posts by path), then adds
+        # <link rel="site.standard.document"> and the publication link to
+        # each post page in _site. The state isn't committed, so this runs on
+        # every deploy. Sequoia's sync logs in even to read, so it needs the
+        # app password. Non-fatal: if the PDS is down the site still deploys,
+        # just without the tags until the next deploy.
+        id: standard_site
+        if: steps.node.outcome == 'success'
+        continue-on-error: true
+        working-directory: ${{ github.workspace }}
+        env:
+          ATP_IDENTIFIER: ${{ secrets.ATP_IDENTIFIER }}
+          ATP_APP_PASSWORD: ${{ secrets.ATP_APP_PASSWORD }}
+          PDS_URL: https://arends.social
+        run: |
+          case "$(jq -r .publicationUri sequoia.json)" in
+            *REPLACE*) echo "Standard.site publication not set up yet; no link tags to add."; exit 0 ;;
+          esac
+          npm install --no-save --no-package-lock sequoia-cli@0.5.8
+          # No --update-frontmatter: the site is already built, and nothing
+          # here is committed.
+          npx --no-install sequoia sync
+          npx --no-install sequoia inject --output docs/_site
+          echo "Post pages with a document link tag: $(grep -rl --include='*.html' 'rel="site.standard.document"' docs/_site | wc -l)"
+
+      - name: Warn about missing Standard.site link tags
+        if: steps.node.outcome == 'failure' || steps.standard_site.outcome == 'failure'
+        run: echo "::warning::Couldn't add Standard.site link tags (arends.social unreachable or Sequoia failed). Deploying without them; the next deploy will add them."
 
       - name: Check machine-readable files
         run: |

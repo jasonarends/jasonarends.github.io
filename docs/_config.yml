@@ -43,9 +43,9 @@ include:
   - .well-known
 
 # Standard.site (AT Protocol) publication record for this blog. Served as
-# plain text at /.well-known/site.standard.publication and linked from the
-# <head> of every post that has an atUri. Must equal publicationUri in
-# ../sequoia.json. TODO(jason): fill in after creating the publication record.
+# plain text at /.well-known/site.standard.publication. (The <head> link tags
+# are added to built post pages by `sequoia inject` in deploy.yml.) Must equal
+# publicationUri in ../sequoia.json. TODO(jason): fill in after creating the publication record.
 standard_site:
   publication: ""
 

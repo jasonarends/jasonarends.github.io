@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "sourdough starter"
-date: 2013-12-15T17:15:02 -0500
+date: 2013-12-15 17:15:02 -0500
 author: Jason Arends
 ---
 

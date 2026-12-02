@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "straw bale garden – beginning"
-date: 2015-03-31T16:39:18 -0500
+date: 2015-03-31 16:39:18 -0500
 author: Jason Arends
 ---
 

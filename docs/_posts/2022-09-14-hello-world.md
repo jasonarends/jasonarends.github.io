@@ -3,6 +3,7 @@ layout: post
 title:  "hello world"
 date:   2022-09-14 16:18:19 -0500
 categories: personal update
+url_category_path: personal/update/
 author: Jason Arends
 ---
 # hello

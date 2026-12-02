@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "White Bread #1 (Sourdough version)"
-date: 2013-12-20T16:17:48 -0500
+date: 2013-12-20 16:17:48 -0500
 author: Jason Arends
 ---
 

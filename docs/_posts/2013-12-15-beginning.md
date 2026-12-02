@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "beginning"
-date: 2013-12-15T14:11:32 -0500
+date: 2013-12-15 14:11:32 -0500
 author: Jason Arends
 ---
 

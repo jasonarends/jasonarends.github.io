@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "more home automation"
-date: 2015-04-27T23:02:31 -0500
+date: 2015-04-27 23:02:31 -0500
 author: Jason Arends
 ---
 

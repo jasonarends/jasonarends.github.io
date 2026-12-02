@@ -1,0 +1,108 @@
+name: Publish posts to AT Protocol (Standard.site)
+
+# Creates/updates one site.standard.document record per post on
+# https://arends.social with Sequoia, announces new posts on Bluesky, then
+# redeploys so each post's <head> carries its site.standard.document link.
+#
+# Nothing is committed back to the repo (main requires pull requests).
+# .sequoia-state.json is rebuilt from the PDS on every run instead, and
+# deploy.yml rebuilds it again to inject the link tags.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/_posts/**"
+      - "sequoia.json"
+      - ".github/workflows/standard-site.yml"
+      - ".github/scripts/standard-site-*.mjs"
+  schedule:
+    # Future-dated posts are held back until their date (posts are usually
+    # dated 09:00 -0500 = 14:00 UTC), so pick them up shortly after.
+    - cron: "17 14 * * *"
+  workflow_dispatch: {}
+
+# Never run two publishes at once: both would rebuild the same state from the
+# PDS, see a new post as unpublished, and create duplicate records and
+# Bluesky posts.
+concurrency:
+  group: standard-site-publish
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: write # dispatch deploy.yml afterwards
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    env:
+      ATP_IDENTIFIER: ${{ secrets.ATP_IDENTIFIER }}
+      ATP_APP_PASSWORD: ${{ secrets.ATP_APP_PASSWORD }}
+      PDS_URL: https://arends.social
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.21.1"
+
+      - name: Install Sequoia
+        # Pinned: the config, the scripts and the sync/publish behaviour below
+        # were checked against 0.5.8's source.
+        run: npm install --no-save --no-package-lock sequoia-cli@0.5.8 js-yaml@4
+
+      - name: Rebuild state from the PDS
+        # Matches each site.standard.document record on the PDS to a post by
+        # its path and writes .sequoia-state.json. --update-frontmatter writes
+        # the record's atUri into the post's frontmatter in this checkout only
+        # (never committed): publish updates a changed post only when its
+        # frontmatter has an atUri, and creates a new record (a duplicate)
+        # when it doesn't. A failure here stops the run, because publishing
+        # with an empty state would re-create every post.
+        run: npx --no-install sequoia sync --update-frontmatter
+
+      - name: Restore Bluesky post references
+        # sync doesn't carry bskyPostRef over; without it publish would
+        # announce an edited recent post again.
+        run: node .github/scripts/standard-site-restore-bsky-refs.mjs
+
+      - name: Preflight checks
+        run: node .github/scripts/standard-site-preflight.mjs --future-list "$RUNNER_TEMP/future.txt"
+
+      - name: Publish
+        id: publish
+        run: |
+          # Hold future-dated posts out of Sequoia's view until Jekyll would
+          # publish them, then put them back untouched.
+          mkdir -p "$RUNNER_TEMP/held"
+          while IFS= read -r f; do
+            [ -n "$f" ] && mv "$f" "$RUNNER_TEMP/held/"
+          done < "$RUNNER_TEMP/future.txt"
+
+          state_hash() { sha256sum .sequoia-state.json 2>/dev/null || echo none; }
+          before=$(state_hash)
+
+          status=0
+          npx --no-install sequoia publish --verbose || status=$?
+
+          if compgen -G "$RUNNER_TEMP/held/*" > /dev/null; then
+            mv "$RUNNER_TEMP"/held/* docs/_posts/
+          fi
+
+          # publish saves state only after creating or updating records.
+          if [ "$(state_hash)" != "$before" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+          exit "$status"
+
+      - name: Redeploy the site with the new link tags
+        # deploy.yml rebuilds the state from the PDS and injects the tags.
+        # Runs after a failed publish too if records were written before it
+        # failed. deploy.yml queues behind any deploy in progress.
+        if: ${{ !cancelled() && steps.publish.outputs.changed == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main

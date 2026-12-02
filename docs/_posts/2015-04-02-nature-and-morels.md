@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "nature and morels"
-date: 2015-04-02T10:56:09 -0500
+date: 2015-04-02 10:56:09 -0500
 author: Jason Arends
 ---
 

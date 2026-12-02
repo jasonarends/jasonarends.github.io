@@ -1,0 +1,5 @@
+---
+layout: null
+permalink: /.well-known/site.standard.publication
+---
+{{ site.standard_site.publication }}

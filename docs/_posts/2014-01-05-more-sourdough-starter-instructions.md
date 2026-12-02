@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "more sourdough starter instructions"
-date: 2014-01-05T10:08:16 -0500
+date: 2014-01-05 10:08:16 -0500
 author: Jason Arends
 ---
 

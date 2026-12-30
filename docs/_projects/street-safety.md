@@ -10,9 +10,10 @@ links:
   - label: "View the code"
     url: "https://github.com/jasonarends/bike-walk-joplin-map"
 image:
-  src: "https://jasonarends.github.io/bike-walk-joplin-map/docs/dashboard.png"
+  src: "https://raw.githubusercontent.com/jasonarends/bike-walk-joplin-map/20d73a2138d5452cd06763a7a7ad6f5de8a975e7/docs/dashboard.png"
   href: "https://jasonarends.github.io/bike-walk-joplin-map/dashboard.html"
   alt: "Crash dashboard overview with totals for crashes, deaths, and injuries in Joplin"
+  caption: "The dashboard overview in December 2026"
   width: 1600
   height: 1000
 facts:
@@ -51,8 +52,9 @@ A script fetches the crash, bike lane, and school data twice a week. If a downlo
 An audit in December 2026 found mistakes in the dashboard. These corrections changed what it says:
 
 - **A missing county.** Joplin is in two counties, and the dashboard counted only one. The other had 40 more Joplin crashes, with 11 of the 24 deaths.
-- **An unfair comparison.** The dashboard said 92% of crashes were far from bike infrastructure. That included crashes in other towns, where no lanes had been mapped, and crashes that didn't involve a bicycle. Counting only bicycle crashes in Joplin that have a map location, 86% (83 of 97) were more than 50 meters from a mapped lane or trail.
-- **A false improvement.** State records of property-damage crashes in Jasper County fall from 2,156 in 2023 to none in 2025. That looks like a change in reporting, not safer streets, and the cause isn't confirmed. The yearly charts now count only crashes with an injury or a death.
+- **Dropped records.** Crashes without map coordinates were left out of every total. That hid 10 more Joplin crashes and 2 deaths. With both fixes, the Joplin totals went from 197 crashes and 11 deaths to 247 and 24.
+- **An unfair comparison.** The dashboard said 92% of crashes were far from bike infrastructure. That included pedestrian crashes, and crashes in towns where no lanes had been mapped. The dashboard now measures only bicycle crashes in Joplin that have a map location: 83 of 97 (86%) were more than 50 meters (about 160 feet) from a mapped lane or trail. The two percentages measure different things, so the change isn't an improvement.
+- **A false improvement.** State records of property-damage crashes of all types in Jasper County fall from 2,156 in 2023 to none in 2025. That looks like a change in reporting, not safer streets, and the cause isn't confirmed. The yearly charts now count only crashes with an injury or a death.
 
 ## What it can't tell you
 

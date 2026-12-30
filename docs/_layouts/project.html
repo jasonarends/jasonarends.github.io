@@ -6,11 +6,18 @@
     <p class="project-back"><a href="{{ '/projects/' | relative_url }}">All projects</a></p>
     <h1 class="page-heading">{{ page.title | escape }}</h1>
     <p class="project-summary">{{ page.summary | escape }}</p>
-    {% include project-links.html links=page.links %}
+    <ul class="project-links">
+      {%- for link in page.links %}
+      <li><a href="{{ link.url }}">{{ link.label | escape }}</a></li>
+      {%- endfor %}
+    </ul>
   </header>
 
   {% if page.image %}
-  <a class="project-shot" href="{{ page.image.href }}"><img src="{{ page.image.src }}" alt="{{ page.image.alt | escape }}" width="{{ page.image.width }}" height="{{ page.image.height }}"></a>
+  <figure class="project-shot">
+    <a href="{{ page.image.href }}"><img src="{{ page.image.src }}" alt="{{ page.image.alt | escape }}" width="{{ page.image.width }}" height="{{ page.image.height }}"></a>
+    <figcaption>{{ page.image.caption | escape }}</figcaption>
+  </figure>
   {% endif %}
 
   <dl class="project-facts">

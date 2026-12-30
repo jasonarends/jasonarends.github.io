@@ -32,9 +32,9 @@ Email: {{ r.email }}
   {{ s.name }}: {{ s.keywords | join: ", " }}{% endfor %}
 
 /* PROJECTS */
-{% for p in r.projects %}{% assign post = site.posts | where_exp: "x", "x.path contains p.post" | first %}
+{% for p in r.projects %}
   {{ p.name }}: {{ p.description }}
-  {{ post.url | prepend: r.url }}
+  {% include resume-project-url.html project=p %}
 {% endfor %}
 /* VOLUNTEER */
 {% for v in r.volunteer %}

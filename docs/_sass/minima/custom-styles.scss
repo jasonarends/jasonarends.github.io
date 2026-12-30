@@ -38,3 +38,30 @@
 	color: $sol-mono1;
 	margin-top: -8px;
 }
+
+.project-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 24px;
+	margin-left: 0;
+	list-style: none;
+}
+
+.project-shot img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	border: 1px solid $border-color-01;
+}
+
+.project-facts {
+	margin: 24px 0;
+
+	dt { font-weight: bold; }
+	dd { margin: 0 0 12px; }
+}
+
+.project-list {
+	margin-left: 0;
+	list-style: none;
+}

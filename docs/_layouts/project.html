@@ -1,0 +1,35 @@
+---
+---
+{% include site-head.html %}
+<article class="project">
+  <header>
+    <p class="project-back"><a href="{{ '/projects/' | relative_url }}">All projects</a></p>
+    <h1 class="page-heading">{{ page.title | escape }}</h1>
+    <p class="project-summary">{{ page.summary | escape }}</p>
+    {% include project-links.html links=page.links %}
+  </header>
+
+  {% if page.image %}
+  <a class="project-shot" href="{{ page.image.href }}"><img src="{{ page.image.src }}" alt="{{ page.image.alt | escape }}" width="{{ page.image.width }}" height="{{ page.image.height }}"></a>
+  {% endif %}
+
+  <dl class="project-facts">
+    {%- for fact in page.facts %}
+    <dt>{{ fact.label | escape }}</dt>
+    <dd>{{ fact.text | escape }}</dd>
+    {%- endfor %}
+  </dl>
+
+  {{ content }}
+
+  {% assign related = site.posts | where: "project", page.slug %}
+  {% if related.size > 0 %}
+  <h2>Posts about this project</h2>
+  <ul>
+    {%- for post in related %}
+    <li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a> ({{ post.date | date: "%B %Y" }})</li>
+    {%- endfor %}
+  </ul>
+  {% endif %}
+</article>
+{% include site-foot.html %}

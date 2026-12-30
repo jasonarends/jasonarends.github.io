@@ -80,12 +80,12 @@ jobs:
       - name: Check machine-readable files
         run: |
           jq -e . _site/.well-known/person.json > /dev/null
-          jq -e '[.projects[].url | startswith("https://jasonarends.com/20")] | all' _site/resume.json
+          jq -e '[.projects[].url | test("^https://jasonarends\\.com/(20[0-9]{2}|projects)/.")] | all' _site/resume.json
           jq -e '.basics.name == "Jason Arends"' _site/resume.json
           linkedin=$(jq -r '.basics.profiles[] | select(.network == "LinkedIn") | .url | sub("^https?://(www\\.)?"; "")' _site/resume.json)
           stray=$(grep -rhoE --exclude-dir=assets 'linkedin\.com/in/jason-a-arends[A-Za-z0-9_-]*/?' _site | sort -u | grep -vxF "$linkedin" || true)
           if [ -n "$stray" ]; then echo "::error::Found LinkedIn URLs other than $linkedin: $stray. Change them in docs/_data/resume.yml or authors.yml so there's one profile URL."; exit 1; fi
-          stray=$(grep -rhoE --exclude-dir=assets 'jasonarends\.github\.io/[^"<> ]*' _site | sort -u | grep -vE '^jasonarends\.github\.io/(webos-clock-wx)/' || true)
+          stray=$(grep -rhoE --exclude-dir=assets 'jasonarends\.github\.io/[^"<> ]*' _site | sort -u | grep -vE '^jasonarends\.github\.io/(webos-clock-wx|bike-walk-joplin-map)/' || true)
           if [ -n "$stray" ]; then echo "::error::Built pages link to jasonarends.github.io: $stray. Set url in docs/_config.yml to https://jasonarends.com. A link to a project repo's own GitHub Pages site is fine: add the repo name to the allowed list in this check."; exit 1; fi
           missing=$(grep -rL --include='*.html' --exclude-dir=assets '"@type": "Person"' _site || true)
           if [ -n "$missing" ]; then echo "::error::These pages lack the Person JSON-LD; include custom-head.html in their layout's head: $missing"; exit 1; fi

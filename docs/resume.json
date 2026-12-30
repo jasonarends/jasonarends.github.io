@@ -41,8 +41,8 @@ permalink: /resume.json
   "skills": [{% for s in r.skills %}
     {"name": {{ s.name | jsonify }}, "keywords": {{ s.keywords | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}
   ],
-  "projects": [{% for p in r.projects %}{% assign post = site.posts | where_exp: "x", "x.path contains p.post" | first %}
-    {"name": {{ p.name | jsonify }}, "description": {{ p.description | jsonify }}, "url": {{ post.url | prepend: r.url | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}
+  "projects": [{% for p in r.projects %}{% capture project_url %}{% include resume-project-url.html project=p %}{% endcapture %}
+    {"name": {{ p.name | jsonify }}, "description": {{ p.description | jsonify }}, "url": {{ project_url | strip | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}
   ],
   "interests": {{ r.interests | jsonify }},
   "meta": {"canonical": {{ r.url | append: "/resume.json" | jsonify }}, "lastModified": {{ site.time | date: "%Y-%m-%d" | jsonify }}}

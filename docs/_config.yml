@@ -39,6 +39,17 @@ minima:
 plugins:
   - jekyll-feed
 
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+
+defaults:
+  - scope:
+      type: projects
+    values:
+      layout: project
+
 include:
   - .well-known
 

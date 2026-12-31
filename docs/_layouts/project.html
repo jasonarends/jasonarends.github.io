@@ -1,0 +1,42 @@
+---
+---
+{% include site-head.html %}
+<article class="project">
+  <header>
+    <p class="project-back"><a href="{{ '/projects/' | relative_url }}">All projects</a></p>
+    <h1 class="page-heading">{{ page.title | escape }}</h1>
+    <p class="project-summary">{{ page.summary | escape }}</p>
+    <ul class="project-links">
+      {%- for link in page.links %}
+      <li><a href="{{ link.url }}">{{ link.label | escape }}</a></li>
+      {%- endfor %}
+    </ul>
+  </header>
+
+  {% if page.image %}
+  <figure class="project-shot">
+    <a href="{{ page.image.href }}"><img src="{{ page.image.src }}" alt="{{ page.image.alt | escape }}" width="{{ page.image.width }}" height="{{ page.image.height }}"></a>
+    <figcaption>{{ page.image.caption | escape }}</figcaption>
+  </figure>
+  {% endif %}
+
+  <dl class="project-facts">
+    {%- for fact in page.facts %}
+    <dt>{{ fact.label | escape }}</dt>
+    <dd>{{ fact.text | escape }}</dd>
+    {%- endfor %}
+  </dl>
+
+  {{ content }}
+
+  {% assign related = site.posts | where: "project", page.slug %}
+  {% if related.size > 0 %}
+  <h2>Posts about this project</h2>
+  <ul>
+    {%- for post in related %}
+    <li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a> ({{ post.date | date: "%B %Y" }})</li>
+    {%- endfor %}
+  </ul>
+  {% endif %}
+</article>
+{% include site-foot.html %}

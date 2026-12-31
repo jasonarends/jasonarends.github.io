@@ -1,0 +1,6 @@
+{%- if include.project.project -%}
+{%- assign target = site.projects | where: "slug", include.project.project | first -%}
+{%- else -%}
+{%- assign target = site.posts | where_exp: "x", "x.path contains include.project.post" | first -%}
+{%- endif -%}
+{{ target.url | prepend: site.data.resume.url }}

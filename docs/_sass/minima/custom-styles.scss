@@ -38,3 +38,47 @@
 	color: $sol-mono1;
 	margin-top: -8px;
 }
+
+.project-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-left: 0;
+	list-style: none;
+
+	a {
+		display: inline-block;
+		padding: 10px 16px;
+		border: 1px solid $link-base-color;
+		border-radius: 4px;
+	}
+
+	li:first-child a {
+		background: $text-color;
+		border-color: $text-color;
+		color: $background-color;
+	}
+}
+
+.project-shot {
+	margin: 0 0 24px;
+}
+
+.project-shot img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	border: 1px solid $border-color-01;
+}
+
+.project-facts {
+	margin: 24px 0;
+
+	dt { font-weight: bold; }
+	dd { margin: 0 0 12px; }
+}
+
+.project-list {
+	margin-left: 0;
+	list-style: none;
+}

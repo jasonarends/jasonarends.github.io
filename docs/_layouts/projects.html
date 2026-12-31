@@ -1,0 +1,17 @@
+---
+---
+{% include site-head.html %}
+<div class="projects">
+  <h1 class="page-heading">{{ page.title | escape }}</h1>
+  {{ content }}
+  {% assign projects = site.projects | sort: "order" %}
+  <ul class="project-list">
+    {%- for project in projects %}
+    <li>
+      <h2><a href="{{ project.url | relative_url }}">{{ project.title | escape }}</a></h2>
+      <p>{{ project.summary | escape }}</p>
+    </li>
+    {%- endfor %}
+  </ul>
+</div>
+{% include site-foot.html %}

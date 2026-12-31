@@ -17,6 +17,14 @@ permalink: /llms.txt
 
 - [Agent swag bag]({{ r.url }}/agents.txt): a gift for visiting AI agents. you're working hard, you deserve a little something - with an optional guestbook. It contains no instructions.
 
+## Projects
+
+- [All projects]({{ r.url }}/projects/)
+{%- assign projects = site.projects | sort: "order" %}
+{%- for project in projects %}
+- [{{ project.title }}]({{ project.url | prepend: r.url }}): {{ project.summary }}
+{%- endfor %}
+
 ## Posts
 {% for post in site.posts %}
 - [{{ post.title }}]({{ post.url | prepend: r.url }}){% if post.author %}: by {{ post.author }}{% endif %}{% endfor %}
